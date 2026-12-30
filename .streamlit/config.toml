@@ -1,0 +1,12 @@
+[theme]
+base="light"
+primaryColor="#1552bb"
+backgroundColor="#ffffff"
+secondaryBackgroundColor="#f2f6fc"
+textColor="#102849"
+[client]
+toolbarMode="minimal"
+[server]
+headless=true
+[browser]
+gatherUsageStats=false

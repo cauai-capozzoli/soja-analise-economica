@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custos, Preços e Rentabilidade da Soja Brasileira</title>
+<link rel="stylesheet" href="style.css"><body>
+<div id="shell"><header><nav><b>Custos, Preços e Rentabilidade da Soja Brasileira</b><div id="tabs"></div><select id="lang" aria-label="Idioma / Language" onchange="setLanguage(this.value)"><option value="pt">Português</option><option value="en">English</option></select></nav></header>
+<main><div class="intro row"><div><div id="tag" class="over"></div><h1 id="headline"></h1></div><div id="controls"></div></div>
+<div id="sim" class="layout"><aside>
+<div class=row><h3>Minha lavoura</h3><button class=mini onclick="resetSim()">Recomeçar</button></div>
+<label>Município de referência<select id="loc"></select></label>
+<label class=half>Área (ha)<input type=number id="area" value=100 min=.01 max=10000000 step=any required></label>
+<label class=half>Colheita (sc/ha)<input id="yield" type=number min=0 max=1000 step=any required></label>
+<label class=half>Venda (R$/saca)<input id="price" type=number min=0 max=100000 step=any required></label>
+<label class=half>Custo (R$/ha)<input id="cost" type=number min=.01 max=10000000 step=any required></label>
+<div id="quick" class="note"></div><small id="ref"></small><div id="costbtn"></div>
+<hr><h3>Quando vou vender?</h3>
+<label>Plantio<input type=date id="start" min="2025-01-01" max="2030-12-31" value="2026-10-15" required></label>
+<div class=two><label>Ciclo em dias<input id="days" value=120 type=number min=60 max=240 required></label><label>Espera em meses<input id="wait" value=0 type=number min=0 max=24 required></label></div>
+<small id="timing"></small><div id="monthbtn"></div>
+<p>A data serve para planejar a venda. A produtividade não é corrigida por clima ou janela de plantio.</p>
+<button onclick="refill()" class=wide>Voltar aos valores de 2025/26</button></aside><div id="result"></div></div>
+<section id="other"></section><div id="next"></div></main>
+<footer><h2>Custos, Preços e Rentabilidade da Soja Brasileira</h2>Soja em grãos · Saca de 60 kg &nbsp; | &nbsp; CONAB · IBGE PAM e LSPA · IPCA · geobr &nbsp; | &nbsp; Recorte das bases de dezembro de 2026. Atualização por arquivo.</footer>
+</div><script src="english.js"></script><script src="guia.js"></script><script src="painel.js"></script><script src="catalog.js"></script><script src="bridge.js"></script></body></html>
