@@ -1,26 +1,160 @@
 # Custos, Preços e Rentabilidade da Soja Brasileira
- 
-Use o seletor no cabeçalho para alternar entre Português e English. O guia acompanha a seleção. As exportações de dados mantêm os campos originais.
 
-Choose English in the header for the English interface and guide. Extract the full ZIP and open iniciar.bat on Windows with Python installed. Data exports keep the original field names.
+Projeto de análise econômica da soja brasileira que conecta conhecimento agronômico, engenharia de dados e análise de negócios.
 
-Aplicação Streamlit para o retrato dos dados de dezembro de 2026. O servidor Python lê arquivos Parquet locais e prepara os downloads. O componente visual usa HTML, CSS e JavaScript locais e mantém o simulador no navegador. Sem banco, DuckDB, CDN, token ou compilação de frontend.
+A proposta é explorar como custos de produção, preços recebidos e produtividade influenciam os resultados econômicos por referência regional e safra.
 
-## Início rápido no Windows
+## Perguntas que orientam o projeto
 
-Extraia o ZIP por inteiro. Abra iniciar.bat. O script procura Python 3.11 a 3.14 no ambiente local, no launcher e no PATH. Para indicar um executável, use no PowerShell .\iniciar.bat "C:\caminho\python.exe". Os exemplos manuais usam 3.12. Na primeira abertura, o script cria o ambiente .venv e baixa as bibliotecas do requirements.txt. Para encerrar, pressione Ctrl+C na janela do servidor.
+- Como custos, preços e produtividade se relacionam em cada referência?
+- Qual preço ou produtividade seria necessário para cobrir o custo?
+- Como os componentes do custo variam entre referências e safras?
+- Como mudanças nas premissas afetam o resultado econômico?
 
-## Início pelo terminal do VS Code
+O resultado representa uma referência analítica, não o lucro efetivo de uma propriedade específica.
 
-Na pasta que contém app.py execute
+## Arquitetura dos dados
+
+Avaliar a rentabilidade exige conectar informações produzidas com diferentes recortes. Os custos possuem referências municipais e tecnologias de produção; os preços são estaduais e mensais; a produção é municipal e anual.
+
+Para relacionar essas bases, o projeto compatibiliza unidades, códigos geográficos e períodos, preservando as limitações de cada fonte.
+
+O processamento foi estruturado em PostgreSQL local, no banco `dw_local`, com três camadas:
+
+| Camada | Contribuição para o projeto |
+|---|---|
+| **Bronze — origem** | Preserva os dados recebidos e a identificação das cargas, permitindo conferir os resultados com as fontes |
+| **Silver — integração** | Padroniza unidades, localização e períodos; identifica separadamente dados observados e estimados |
+| **Gold — análise** | Relaciona custos, preços e produção para calcular indicadores, com critérios de qualidade e elegibilidade |
+
+```mermaid
+flowchart TD
+    A["Fontes: CONAB, IBGE e geobr"] --> B["Bronze: origem e rastreabilidade"]
+    subgraph DW["PostgreSQL local"]
+        B --> C["Silver: padronização e integração"]
+        C --> D["Gold: indicadores e elegibilidade"]
+    end
+    D --> E["Arquivos para publicação"]
+    E --> F["Streamlit: dashboard e catálogo"]
+```
+
+O diagrama resume o fluxo principal. IPCA e malha territorial são referências utilizadas sem uma camada Silver própria.
+
+### Por que essa arquitetura importa?
+
+A organização em camadas permite investigar a origem de um resultado, atualizar as etapas afetadas por novas informações e reutilizar os dados tratados em outras análises.
+
+As validações verificam chaves, unidades e integridade. Dados estimados permanecem identificados, enquanto os critérios de elegibilidade determinam quais referências podem compor as análises econômicas.
+
+Essa estrutura melhora a consistência e a manutenção do projeto, mas não elimina as limitações das fontes. O preço estadual, por exemplo, continua sendo uma aproximação para a referência municipal.
+
+### Processamento local e aplicação publicada
+
+Os notebooks realizam a ingestão, transformação e construção dos indicadores no ambiente local.
+
+A aplicação publicada utiliza arquivos exportados e não se conecta ao PostgreSQL do computador. Assim, o dashboard pode ser consultado independentemente da disponibilidade do ambiente de processamento.
+
+Este repositório reúne a aplicação e seus arquivos de consumo. A arquitetura descrita também contempla etapas anteriores à publicação; os notebooks de processamento e a infraestrutura local não estão necessariamente incluídos aqui.
+
+## Tecnologias utilizadas
+
+| Tecnologia | Papel no projeto |
+|---|---|
+| **Python e Jupyter** | Ingestão, transformação, validação e exportação |
+| **PostgreSQL e SQL** | Armazenamento em camadas e modelagem dos indicadores |
+| **Docker e pgAdmin Web** | Ambiente e administração do banco local |
+| **SQLAlchemy e psycopg** | Comunicação entre Python e PostgreSQL |
+| **pandas e PyArrow** | Manipulação dos dados e leitura e gravação de Parquet |
+| **XlsxWriter** | Geração de planilhas e dicionários de dados |
+| **Streamlit** | Execução da aplicação interativa |
+| **HTML, CSS e JavaScript** | Interface, visualizações e simulações |
+| **GitHub** | Versionamento e distribuição da aplicação |
+| **GitHub Pages** | Apresentação do projeto no portfólio |
+
+## Fontes e integração
+
+| Fonte | Informação utilizada |
+|---|---|
+| **CONAB** | Custos de produção e preços recebidos pelo produtor |
+| **IBGE — PAM** | Produção e áreas agrícolas municipais |
+| **IBGE — LSPA** | Estimativas estaduais da safra |
+| **IBGE — IPCA** | Correção monetária para comparação entre períodos |
+| **geobr / IBGE** | Referências e malhas territoriais |
+
+A integração considera códigos geográficos, safra, ano da colheita e unidades padronizadas. Os preços utilizados na análise são expressos por saca de 60 kg.
+
+## Indicadores econômicos
+
+A relação central é:
+
+**Resultado econômico por hectare = produtividade × preço − custo total**
+
+| Indicador | Interpretação |
+|---|---|
+| **Receita bruta por hectare** | Valor estimado da produção ao preço de referência |
+| **Resultado econômico por hectare** | Diferença entre receita estimada e custo total |
+| **Margem econômica** | Participação do resultado na receita |
+| **Retorno sobre o custo** | Resultado em relação ao custo |
+| **Preço de equilíbrio** | Preço necessário para cobrir o custo |
+| **Produtividade de equilíbrio** | Produção necessária para cobrir o custo ao preço considerado |
+
+A produtividade empregada na rentabilidade utiliza a área plantada, considerando que o custo também incide sobre áreas que não chegam a ser colhidas.
+
+## Aplicação
+
+A interface está disponível em português e inglês.
+
+- **Brasil:** panorama de produção, área e rendimento por UF.
+- **Custos:** composição dos custos e comparação entre referências.
+- **Preços:** histórico mensal e referências anuais por UF.
+- **Rentabilidade:** resultados e pontos de equilíbrio das referências elegíveis.
+- **Simulador:** exploração de cenários de preço, produtividade e custo.
+- **Consultar:** consulta dos registros e exportação do filtro.
+- **Downloads:** arquivos disponíveis e respectivos dicionários.
+- **Guia da soja:** contexto da cultura, fórmulas, metodologia e fontes.
+
+As simulações utilizam 10 mil cenários com variações triangulares independentes e ilustrativas. Não representam uma previsão probabilística validada para uma propriedade.
+
+## Catálogo e disponibilidade dos dados
+
+O catálogo apresenta 16 entradas distribuídas entre bronze, silver e gold.
+
+A edição preparada para publicação contém:
+
+- **4 tabelas disponíveis;**
+- **5 amostras;**
+- **7 entradas pendentes.**
+
+A existência de uma entrada no catálogo não significa que a base completa esteja disponível para download. Consulte a situação indicada em cada tabela.
+
+Os formatos disponíveis variam por entrada e podem incluir Parquet, CSV, Excel e dicionários de dados.
+
+## Estrutura da aplicação
+
+| Arquivo ou pasta | Responsabilidade |
+|---|---|
+| `app.py` | Inicialização da aplicação, cache e comunicação com o componente visual |
+| `dados.py` | Leitura dos dados, validação das chaves e preparação do painel |
+| `catalog.py` | Leitura do catálogo e atendimento aos downloads |
+| `data/` | Arquivos utilizados pelas análises |
+| `catalogo/` | Catálogo, bases distribuídas e dicionários |
+| `frontend/` | Interface, estilos, scripts e fontes |
+| `.streamlit/` | Configuração visual e de execução |
+| `requirements.txt` | Dependências Python |
+
+## Execução local
+
+Na pasta que contém `app.py`, crie o ambiente virtual e instale as dependências.
+
+### Windows — PowerShell
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.headless=false
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-No macOS ou Linux
+### Linux ou macOS
 
 ```bash
 python3 -m venv .venv
@@ -28,31 +162,39 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run app.py
 ```
 
-Acesse http://localhost:8501 se o navegador não abrir. A primeira carga pode levar alguns segundos. A aplicação foi testada em Python 3.12. Mantenha a pasta .streamlit na raiz do projeto.
+Acesse `http://localhost:8501`.
 
-## Como usar
- 
-A aba Guia da soja apresenta a cultura e a cadeia da soja, fórmulas, exemplo e fontes. O botão de download gera um HTML autônomo. A série inclui 2025/26 com os dados disponíveis. A metodologia detalha as estimativas. As classificações técnicas dos arquivos originais permanecem intactas.
+As pastas `data`, `catalogo`, `frontend` e `.streamlit` devem permanecer junto de `app.py`.
 
-A abertura compara os mesmos 15 municípios por tecnologia e safra. Siga pelos botões ao fim das páginas ou escolha uma seção no menu. A tipografia prioriza Segoe UI no Windows.
+## Atualização
 
-- Brasil apresenta produção, área e rendimento por UF. Clique no mapa ou use a lista de UFs. Ao consultar municípios, a aba Consultar abre com a safra e a UF escolhidas.
-- Custos apresenta os componentes e os totais nominais ou corrigidos para 2025. A cor representa a média simples das referências aprovadas na UF. Escolha uma tecnologia e um município para ver o valor individual. A transferência para o simulador usa o custo selecionado e mantém preço e produtividade de 2025/26. Confira a base monetária antes de comparar.
-- Preços mostra o histórico mensal observado e a referência anual da UF. Dezembro de 2026, quando estimado pelo M02, aparece somente como estimativa e não integra os extremos observados.
-- Rentabilidade compara as referências elegíveis. O conjunto fixo reúne 15 municípios com mesma tecnologia nas sete safras. Os resultados regionais não representam todos os produtores. A classificação do teste de preço usa o sinal estrito, inclusive para Primavera do Leste em 2023/24, com saldo máximo de −R$ 0,80/ha.
-- Simulador usa 17 referências de 2025/26. A data altera o calendário e a sugestão opcional de preço mensal. Não prevê produtividade por época. Os 10 mil cenários usam variações triangulares independentes e ilustrativas. O cenário guardado dura até fechar ou recarregar a página.
-- Consultar permite baixar todas as linhas do filtro em CSV, inclusive as que estão fora da página exibida.
-- Downloads entrega Excel, Parquet e CSV completos por base, e um ZIP com os Parquets e o mapa. Os arquivos completos incluem pendências e campos técnicos. O Parquet preserva os tipos originais. Verifique as condições de redistribuição antes de publicar dados para terceiros.
+Para corrigir dados do mesmo período, substitua os arquivos mantendo nomes e esquemas compatíveis, reinicie a aplicação e confira os resultados.
 
-## Arquivos e atualização
+Para incluir uma nova safra, revise também os períodos, referências, estimativas e notas metodológicas da interface.
 
-- app.py registra o componente do Streamlit, controla o cache e responde aos pedidos de download.
-- dados.py lê e confere as chaves dos cinco arquivos, agrega o panorama estadual e gera os arquivos para download.
-- data contém as quatro Golds originais fornecidas, precos_mensais.parquet convertido da amostra de 1.287 preços e ufs.json com contornos SVG simplificados da malha geobr fornecida.
-- frontend contém o componente, os estilos, a comunicação com Streamlit e IBM Plex Sans com licença OFL.
+A publicação utiliza um recorte exportado dos dados. Ela não consulta automaticamente as fontes nem o banco local.
 
-Para corrigir dados do mesmo período, substitua os Parquets mantendo nomes e esquemas, reinicie o servidor e recarregue a página. Para uma safra nova, revise também os anos, o M02, as quantidades de referência e as notas do recorte em frontend/painel.js e index.html. As tabelas completas seguem para o navegador. Use apenas dados que possam ser compartilhados com quem acessar a aplicação.
+## Limitações e cuidados de interpretação
 
-## Limites da edição
+- Os resultados econômicos se referem às referências disponíveis e não representam todos os produtores de uma região.
+- O preço é estadual, enquanto custos e produtividade possuem referência municipal.
+- Dados observados, estimados e provisórios devem ser interpretados conforme sua identificação.
+- Não se deve somar produção ou área na tabela de rentabilidade quando esses valores se repetem entre tecnologias.
+- As médias das referências de custo não representam automaticamente o custo médio do Brasil ou de uma UF.
+- A produção municipal de 2026 é estimada com base no LSPA de novembro e em informações históricas da PAM.
+- A reconciliação estadual dessa estimativa permanece pendente; ES e RN não figuram nessa safra.
+- Os dois registros pendentes com produção zero entram no total territorial.
+- As referências econômicas disponíveis cobrem municípios com cerca de 8,52% da produção da base em 2025/26.
+- A safra 2026/27 dispõe somente de referências de custo.
+- A cobertura da correção monetária e o caráter provisório dos valores devem ser conferidos na metodologia.
+- Os downloads podem incluir campos técnicos e registros que não são elegíveis para a análise econômica.
 
-Em 2026 a produção municipal é estimada a partir do LSPA de novembro. A reconciliação estadual está pendente. ES e RN não figuram nessa safra. Os dois registros pendentes com produção zero entram no total territorial. As referências econômicas disponíveis cobrem municípios com cerca de 8,52% da produção da base em 2025/26. O IPCA de 2026 é provisório. A safra 2026/27 dispõe somente de referências de custo.
+## Autor
+
+**Cauai Capozzoli**
+
+Engenheiro agrônomo com atuação em engenharia de dados e analítica de negócios.
+
+Construção de sistemas decisórios para o agronegócio, conectando dados, contexto econômico e interpretação.
+
+[GitHub](https://github.com/cauai-capozzoli)
