@@ -28,15 +28,15 @@ O processamento foi estruturado em PostgreSQL local, no banco `dw_local`, com tr
 | **Gold — análise** | Relaciona custos, preços e produção para calcular indicadores, com critérios de qualidade e elegibilidade |
 
 ```mermaid
-flowchart TD
-    A["Fontes: CONAB, IBGE e geobr"] --> B["Bronze: origem e rastreabilidade"]
-    subgraph DW["PostgreSQL local"]
-        B --> C["Silver: padronização e integração"]
-        C --> D["Gold: indicadores e elegibilidade"]
-    end
-    D --> E["Arquivos para publicação"]
-    E --> F["Streamlit: dashboard e catálogo"]
+graph TD
+    A["CONAB, IBGE e geobr"] --> B["Bronze: dados de origem"]
+    B --> C["Silver: padronizacao e integracao"]
+    C --> D["Gold: indicadores economicos"]
+    D --> E["Exportacao: Parquet, CSV e Excel"]
+    E --> F["Streamlit: dashboard e catalogo"]
 ```
+
+As camadas Bronze, Silver e Gold são mantidas no PostgreSQL local. A aplicação publicada utiliza os arquivos exportados, sem acessar diretamente o banco.
 
 O diagrama resume o fluxo principal. IPCA e malha territorial são referências utilizadas sem uma camada Silver própria.
 
