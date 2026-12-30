@@ -1,0 +1,1172 @@
+{
+ "cultura": [
+  "Cultura agrícola",
+  "Crop",
+  "",
+  ""
+ ],
+ "safra": [
+  "Ciclo agrícola",
+  "Crop season",
+  "AAAA/AA",
+  ""
+ ],
+ "ano_colheita": [
+  "Ano de referência",
+  "Reference year",
+  "",
+  ""
+ ],
+ "ano": [
+  "Ano de referência",
+  "Reference year",
+  "",
+  ""
+ ],
+ "code_muni": [
+  "Código IBGE do município",
+  "Municipality IBGE code",
+  "",
+  ""
+ ],
+ "municipio": [
+  "Município de referência",
+  "Municipality",
+  "",
+  ""
+ ],
+ "local": [
+  "Município de referência",
+  "Municipality",
+  "",
+  ""
+ ],
+ "name_muni": [
+  "Município de referência",
+  "Municipality",
+  "",
+  ""
+ ],
+ "uf": [
+  "Sigla da unidade federativa",
+  "State abbreviation",
+  "",
+  ""
+ ],
+ "abbrev_state": [
+  "Sigla da unidade federativa",
+  "State abbreviation",
+  "",
+  ""
+ ],
+ "code_state": [
+  "Código da UF",
+  "State code",
+  "",
+  ""
+ ],
+ "codigo_uf": [
+  "Código da UF",
+  "State code",
+  "",
+  ""
+ ],
+ "name_state": [
+  "Nome da UF",
+  "State",
+  "",
+  ""
+ ],
+ "code_region": [
+  "Código da região",
+  "Region code",
+  "",
+  ""
+ ],
+ "name_region": [
+  "Região brasileira",
+  "Brazilian region",
+  "",
+  ""
+ ],
+ "geom_wkb_hex": [
+  "Geometria em hexadecimal",
+  "Hexadecimal geometry",
+  "WKB",
+  ""
+ ],
+ "srid": [
+  "Sistema de referência espacial",
+  "Spatial reference ID",
+  "",
+  ""
+ ],
+ "simplificado": [
+  "Identifica malha simplificada",
+  "Simplified geometry indicator",
+  "",
+  ""
+ ],
+ "nivel": [
+  "Recorte territorial",
+  "Geographic level",
+  "",
+  ""
+ ],
+ "ano_referencia": [
+  "Ano da malha",
+  "Boundary year",
+  "",
+  ""
+ ],
+ "fonte": [
+  "Origem dos dados",
+  "Data source",
+  "",
+  ""
+ ],
+ "versao_pacote": [
+  "Versão do pacote geográfico",
+  "Geographic package version",
+  "",
+  ""
+ ],
+ "plantio": [
+  "Tecnologia de plantio, ND quando não informada",
+  "Planting technology, ND when unspecified",
+  "",
+  ""
+ ],
+ "produto": [
+  "Descrição comercial do produto",
+  "Quoted product",
+  "",
+  ""
+ ],
+ "periodo": [
+  "Mês da cotação",
+  "Quote month",
+  "",
+  ""
+ ],
+ "periodo_lspa": [
+  "Edição do levantamento LSPA",
+  "LSPA survey vintage",
+  "",
+  ""
+ ],
+ "nivel_comercializacao": [
+  "Etapa do mercado, como produtor",
+  "Market level, e.g. producer",
+  "",
+  ""
+ ],
+ "preco_medio": [
+  "Cotação na unidade original",
+  "Quote in original unit",
+  "R$/un.",
+  ""
+ ],
+ "preco_saca_60kg": [
+  "Preço convertido para saca de soja",
+  "Price per soybean bag",
+  "R$/sc",
+  "Preço × 60 / kg da unidade"
+ ],
+ "ipca_medio_anual": [
+  "Média dos números-índice mensais",
+  "Average monthly index level",
+  "índice",
+  ""
+ ],
+ "ano_base": [
+  "Ano de poder de compra dos valores reais",
+  "Base year for constant prices",
+  "",
+  ""
+ ],
+ "ano_base_ipca": [
+  "Ano de poder de compra dos valores reais",
+  "Base year for constant prices",
+  "",
+  ""
+ ],
+ "fator_correcao": [
+  "Multiplicador de correção monetária",
+  "Inflation multiplier",
+  "×",
+  "Índice base / índice do ano"
+ ],
+ "fator_correcao_ipca": [
+  "Multiplicador de correção monetária",
+  "Inflation multiplier",
+  "×",
+  "Índice base / índice do ano"
+ ],
+ "tipo_despesa": [
+  "Bloco de despesa original",
+  "Source expense block",
+  "",
+  ""
+ ],
+ "operacao": [
+  "Item de custo",
+  "Expense item",
+  "",
+  ""
+ ],
+ "agregador_custo": [
+  "Grupo econômico do custo",
+  "Cost group",
+  "",
+  ""
+ ],
+ "custo_rs_ha": [
+  "Custo individual da operação",
+  "Individual expense",
+  "R$/ha",
+  ""
+ ],
+ "custo_rs_saca": [
+  "Custo por saca da fonte",
+  "Original cost per bag",
+  "R$/sc",
+  ""
+ ],
+ "linha_excel": [
+  "Linha na planilha de origem",
+  "Source spreadsheet row",
+  "",
+  ""
+ ],
+ "nome_aba": [
+  "Aba de referência da CONAB",
+  "Source worksheet",
+  "",
+  ""
+ ],
+ "area_plantada_ha": [
+  "Área implantada",
+  "Planted area",
+  "ha",
+  ""
+ ],
+ "area_colhida_ha": [
+  "Área efetivamente colhida",
+  "Harvested area",
+  "ha",
+  ""
+ ],
+ "area_nao_colhida_ha": [
+  "Área plantada sem colheita registrada",
+  "Unharvested area",
+  "ha",
+  "Ap − Ac"
+ ],
+ "area_nao_colhida_pct": [
+  "Fração da área sem colheita",
+  "Unharvested share",
+  "%",
+  "100 × (Ap − Ac) / Ap"
+ ],
+ "area_colhida_pct": [
+  "Aproveitamento da área",
+  "Harvested share",
+  "%",
+  "100 × Ac / Ap"
+ ],
+ "quantidade_t": [
+  "Volume produzido",
+  "Output",
+  "t",
+  ""
+ ],
+ "quantidade_kg": [
+  "Massa produzida",
+  "Output",
+  "kg",
+  "t × 1.000"
+ ],
+ "quantidade_sc": [
+  "Produção em sacas de 60 kg",
+  "Output in 60 kg bags",
+  "sc",
+  "kg / 60"
+ ],
+ "rendimento_ibge_kg_ha": [
+  "Rendimento publicado pelo IBGE",
+  "Reported IBGE yield",
+  "kg/ha",
+  ""
+ ],
+ "rendimento_calc_kg_ha": [
+  "Rendimento calculado",
+  "Calculated yield",
+  "kg/ha",
+  "kg / Ac"
+ ],
+ "rendimento_calc_sacas_ha": [
+  "Rendimento em sacas",
+  "Yield in bags",
+  "sc/ha",
+  "sc / Ac"
+ ],
+ "diferenca_rendimento_kg_ha": [
+  "Desvio entre rendimento calculado e oficial",
+  "Calculated versus reported yield gap",
+  "kg/ha",
+  ""
+ ],
+ "valor_producao_mil_rs": [
+  "Valor PAM excluído da receita do painel",
+  "PAM value excluded from dashboard revenue",
+  "mil R$",
+  ""
+ ],
+ "origem_dado": [
+  "Fonte da produção, observada ou estimada",
+  "Output provenance",
+  "",
+  ""
+ ],
+ "origem_producao": [
+  "Fonte da produção, observada ou estimada",
+  "Output provenance",
+  "",
+  ""
+ ],
+ "metodo_estimacao": [
+  "Código da metodologia de estimativa quando informado",
+  "Estimation method when reported",
+  "",
+  ""
+ ],
+ "metodo_estimacao_preco": [
+  "Código da metodologia de estimativa quando informado",
+  "Estimation method when reported",
+  "",
+  ""
+ ],
+ "flag_estimado": [
+  "Produção estimada",
+  "Estimated output indicator",
+  "",
+  ""
+ ],
+ "flag_producao_estimada": [
+  "Produção estimada",
+  "Estimated output indicator",
+  "",
+  ""
+ ],
+ "flag_preco_estimado": [
+  "Preço inclui estimativa",
+  "Price includes estimates",
+  "",
+  ""
+ ],
+ "flag_ipca_provisorio": [
+  "Índice de preços provisório",
+  "Provisional inflation index",
+  "",
+  ""
+ ],
+ "flag_ipca_disponivel": [
+  "Há fator de correção para o ano",
+  "Inflation factor available",
+  "",
+  ""
+ ],
+ "flag_ano_completo": [
+  "Todos os 12 meses observados",
+  "All 12 months observed",
+  "",
+  ""
+ ],
+ "flag_janela_utilizavel": [
+  "Período apto ao cálculo da média anual",
+  "Period usable for annual price",
+  "",
+  ""
+ ],
+ "flag_elegivel_analise": [
+  "Referência apta para resultado econômico",
+  "Eligible for economic analysis",
+  "",
+  ""
+ ],
+ "flag_elegivel_historico": [
+  "Referência histórica sem estimativas elegíveis apenas a cenários",
+  "Eligible for historical analysis",
+  "",
+  ""
+ ],
+ "flag_elegivel_valores_reais": [
+  "Pode usar valores corrigidos",
+  "Eligible for constant prices",
+  "",
+  ""
+ ],
+ "flag_multiplas_referencias": [
+  "Várias referências de custo no município e safra",
+  "More than one local cost reference",
+  "",
+  ""
+ ],
+ "flag_multiplas_tecnologias": [
+  "Várias tecnologias no município e safra",
+  "Multiple local technologies",
+  "",
+  ""
+ ],
+ "flag_preliminar": [
+  "Referência preliminar",
+  "Preliminary reference",
+  "",
+  ""
+ ],
+ "grupos_ausentes": [
+  "Categorias de custo faltantes",
+  "Missing cost categories",
+  "",
+  ""
+ ],
+ "blocos_presentes": [
+  "Blocos CONAB identificados",
+  "Source blocks found",
+  "",
+  ""
+ ],
+ "blocos_ausentes": [
+  "Blocos CONAB não identificados",
+  "Missing source blocks",
+  "",
+  ""
+ ],
+ "total_controle_ha": [
+  "Total usado na reconciliação",
+  "Reconciliation total",
+  "R$/ha",
+  ""
+ ],
+ "fonte_total_controle": [
+  "Origem do total de controle",
+  "Control total source",
+  "",
+  ""
+ ],
+ "diferenca_controle_ha": [
+  "Desvio do total de controle",
+  "Control difference",
+  "R$/ha",
+  "C − controle"
+ ],
+ "tolerancia_controle_ha": [
+  "Diferença máxima permitida",
+  "Allowed difference",
+  "R$/ha",
+  ""
+ ],
+ "diferenca_grupos_ha": [
+  "Resíduo da soma dos grupos",
+  "Cost group reconciliation gap",
+  "R$/ha",
+  ""
+ ],
+ "meses_ausentes": [
+  "Meses sem preço válido",
+  "Missing price months",
+  "",
+  ""
+ ],
+ "mes_menor_preco": [
+  "Meses de preço mínimo observado",
+  "Months of lowest observed price",
+  "",
+  ""
+ ],
+ "mes_maior_preco": [
+  "Meses de preço máximo observado",
+  "Months of highest observed price",
+  "",
+  ""
+ ],
+ "rotulo_extremos": [
+  "Cobertura dos extremos observados",
+  "Coverage of price extremes",
+  "",
+  ""
+ ],
+ "cobertura_observada_pct": [
+  "Cobertura mensal observada",
+  "Observed month coverage",
+  "%",
+  "100 × meses observados / 12"
+ ],
+ "preco_medio_observado_sc": [
+  "Média sem meses estimados",
+  "Observed-only mean price",
+  "R$/sc",
+  ""
+ ],
+ "preco_mediano_sc": [
+  "Mediana observada",
+  "Observed median price",
+  "R$/sc",
+  ""
+ ],
+ "amplitude_preco_sc": [
+  "Intervalo de preços observado",
+  "Observed price range",
+  "R$/sc",
+  "Máximo − mínimo"
+ ],
+ "desvio_padrao_preco": [
+  "Desvio padrão amostral dos meses observados",
+  "Sample standard deviation of observed prices",
+  "R$/sc",
+  ""
+ ],
+ "cv_preco_pct": [
+  "Variação relativa dos preços",
+  "Price coefficient of variation",
+  "%",
+  "100 × desvio / média observada"
+ ],
+ "margem_economica_pct": [
+  "Saldo por cem reais de receita",
+  "Balance as a share of revenue",
+  "%",
+  "100 × M / R"
+ ],
+ "retorno_custo_pct": [
+  "Saldo sobre o custo",
+  "Balance relative to cost",
+  "%",
+  "100 × M / C"
+ ],
+ "folga_custo_pct": [
+  "Saldo sobre o custo",
+  "Balance relative to cost",
+  "%",
+  "100 × M / C"
+ ],
+ "preco_equilibrio_sc": [
+  "Preço necessário para pagar o custo",
+  "Break-even price",
+  "R$/sc",
+  "C / Y"
+ ],
+ "custo_por_saca": [
+  "Preço necessário para pagar o custo",
+  "Break-even price",
+  "R$/sc",
+  "C / Y"
+ ],
+ "custo_real_por_saca": [
+  "Custo corrigido por saca",
+  "Real cost per bag",
+  "R$/sc",
+  "C real / Y"
+ ],
+ "resultado_por_saca": [
+  "Saldo unitário sobre o equilíbrio",
+  "Price above break-even",
+  "R$/sc",
+  "P − C / Y"
+ ],
+ "seguranca_preco_rs_sc": [
+  "Saldo unitário sobre o equilíbrio",
+  "Price above break-even",
+  "R$/sc",
+  "P − C / Y"
+ ],
+ "resultado_sc_ha": [
+  "Folga em sacas por hectare",
+  "Yield above break-even",
+  "sc/ha",
+  "Y − C / P"
+ ],
+ "seguranca_produtividade_sc_ha": [
+  "Folga em sacas por hectare",
+  "Yield above break-even",
+  "sc/ha",
+  "Y − C / P"
+ ],
+ "produtividade_equilibrio_sc_ha": [
+  "Colheita mínima para cobrir o custo",
+  "Break-even yield",
+  "sc/ha",
+  "C / P"
+ ],
+ "seguranca_preco_pct": [
+  "Queda isolada suportável, negativa se já houver déficit",
+  "Single-factor buffer, negative when below break-even",
+  "%",
+  "100 × M / R"
+ ],
+ "seguranca_produtividade_pct": [
+  "Queda isolada suportável, negativa se já houver déficit",
+  "Single-factor buffer, negative when below break-even",
+  "%",
+  "100 × M / R"
+ ],
+ "producao_comprometida_pct": [
+  "Produção necessária para pagar custos",
+  "Output required to pay costs",
+  "%",
+  "100 × C / R"
+ ],
+ "indice_beneficio_custo": [
+  "Receita por real de custo",
+  "Revenue per unit of cost",
+  "×",
+  "R / C"
+ ],
+ "folga_custo_ha": [
+  "Saldo após custos",
+  "Balance after costs",
+  "R$/ha",
+  "R − C"
+ ],
+ "resultado_preco_minimo_ha": [
+  "Resultado no mínimo observado",
+  "Balance at lowest price",
+  "R$/ha",
+  "P mínimo × Y − C"
+ ],
+ "resultado_preco_maximo_ha": [
+  "Resultado no máximo observado",
+  "Balance at highest price",
+  "R$/ha",
+  "P máximo × Y − C"
+ ],
+ "amplitude_resultado_ha": [
+  "Distância entre resultados extremos",
+  "Range of balances",
+  "R$/ha",
+  "(P máximo − P mínimo) × Y"
+ ],
+ "exposicao_preco": [
+  "Classificação conforme o saldo nos preços extremos",
+  "Outcome at extreme prices",
+  "",
+  ""
+ ],
+ "situacao_economica": [
+  "Superávit, equilíbrio, déficit ou indisponível",
+  "Surplus, balance, deficit or unavailable",
+  "",
+  ""
+ ],
+ "tipo_analise": [
+  "Histórico, estimativa ou indisponível",
+  "Historical, estimate or unavailable",
+  "",
+  ""
+ ],
+ "versao_notebook": [
+  "Versão da rotina de processamento",
+  "Processing version",
+  "",
+  ""
+ ],
+ "fertilizantes_ha": [
+  "Custo de fertilizantes",
+  "fertilizers",
+  "R$/ha",
+  "Soma do grupo"
+ ],
+ "fertilizantes_real_ha": [
+  "Custo de fertilizantes corrigido",
+  "fertilizers in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "participacao_fertilizantes_pct": [
+  "Parcela de fertilizantes no custo",
+  "fertilizers share",
+  "%",
+  "100 × grupo / C"
+ ],
+ "sacas_fertilizantes_ha": [
+  "Sacas para pagar fertilizantes",
+  "Bags to cover fertilizers",
+  "sc/ha",
+  "Grupo / P"
+ ],
+ "sementes_ha": [
+  "Custo de sementes",
+  "seeds",
+  "R$/ha",
+  "Soma do grupo"
+ ],
+ "sementes_real_ha": [
+  "Custo de sementes corrigido",
+  "seeds in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "participacao_sementes_pct": [
+  "Parcela de sementes no custo",
+  "seeds share",
+  "%",
+  "100 × grupo / C"
+ ],
+ "sacas_sementes_ha": [
+  "Sacas para pagar sementes",
+  "Bags to cover seeds",
+  "sc/ha",
+  "Grupo / P"
+ ],
+ "quimicos_ha": [
+  "Custo de quimicos",
+  "chemicals",
+  "R$/ha",
+  "Soma do grupo"
+ ],
+ "quimicos_real_ha": [
+  "Custo de quimicos corrigido",
+  "chemicals in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "participacao_quimicos_pct": [
+  "Parcela de quimicos no custo",
+  "chemicals share",
+  "%",
+  "100 × grupo / C"
+ ],
+ "sacas_quimicos_ha": [
+  "Sacas para pagar quimicos",
+  "Bags to cover chemicals",
+  "sc/ha",
+  "Grupo / P"
+ ],
+ "operacional_ha": [
+  "Custo de operacional",
+  "operations",
+  "R$/ha",
+  "Soma do grupo"
+ ],
+ "operacional_real_ha": [
+  "Custo de operacional corrigido",
+  "operations in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "participacao_operacional_pct": [
+  "Parcela de operacional no custo",
+  "operations share",
+  "%",
+  "100 × grupo / C"
+ ],
+ "sacas_operacional_ha": [
+  "Sacas para pagar operacional",
+  "Bags to cover operations",
+  "sc/ha",
+  "Grupo / P"
+ ],
+ "outros_ha": [
+  "Custo de outros",
+  "other",
+  "R$/ha",
+  "Soma do grupo"
+ ],
+ "outros_real_ha": [
+  "Custo de outros corrigido",
+  "other in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "participacao_outros_pct": [
+  "Parcela de outros no custo",
+  "other share",
+  "%",
+  "100 × grupo / C"
+ ],
+ "sacas_outros_ha": [
+  "Sacas para pagar outros",
+  "Bags to cover other",
+  "sc/ha",
+  "Grupo / P"
+ ],
+ "insumos_ha": [
+  "Custo de insumos",
+  "inputs",
+  "R$/ha",
+  "Soma do grupo"
+ ],
+ "insumos_real_ha": [
+  "Custo de insumos corrigido",
+  "inputs in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "participacao_insumos_pct": [
+  "Parcela de insumos no custo",
+  "inputs share",
+  "%",
+  "100 × grupo / C"
+ ],
+ "sacas_insumos_ha": [
+  "Sacas para pagar insumos",
+  "Bags to cover inputs",
+  "sc/ha",
+  "Grupo / P"
+ ],
+ "custo_insumos_ha": [
+  "Custo de insumos",
+  "Input costs",
+  "R$/ha",
+  "Fertilizantes + sementes + químicos"
+ ],
+ "produtividade_plantada_kg_ha": [
+  "Rendimento sobre área plantada",
+  "Yield per planted hectare",
+  "kg/ha",
+  "kg / Ap"
+ ],
+ "produtividade_plantada_sc_ha": [
+  "Rendimento sobre área plantada",
+  "Yield per planted hectare",
+  "sc/ha",
+  "sc / Ap"
+ ],
+ "produtividade_colhida_kg_ha": [
+  "Rendimento sobre área colhida",
+  "Yield per harvested hectare",
+  "kg/ha",
+  "kg / Ac"
+ ],
+ "produtividade_colhida_sc_ha": [
+  "Rendimento sobre área colhida",
+  "Yield per harvested hectare",
+  "sc/ha",
+  "sc / Ac"
+ ],
+ "preco_medio_sc": [
+  "Preço medio",
+  "mean price",
+  "R$/sc",
+  ""
+ ],
+ "preco_minimo_sc": [
+  "Preço minimo",
+  "minimum price",
+  "R$/sc",
+  ""
+ ],
+ "preco_maximo_sc": [
+  "Preço maximo",
+  "maximum price",
+  "R$/sc",
+  ""
+ ],
+ "custo_total_ha": [
+  "Custo total",
+  "Total cost",
+  "R$/ha",
+  "Soma dos grupos"
+ ],
+ "receita_bruta_ha": [
+  "Receita bruta",
+  "Gross revenue",
+  "R$/ha",
+  "P × Y"
+ ],
+ "resultado_economico_ha": [
+  "Resultado econômico",
+  "Economic balance",
+  "R$/ha",
+  "R − C"
+ ],
+ "preco_medio_real_sc": [
+  "Preço medio corrigido",
+  "mean price in constant BRL",
+  "R$/sc",
+  "Nominal × fator"
+ ],
+ "preco_minimo_real_sc": [
+  "Preço minimo corrigido",
+  "minimum price in constant BRL",
+  "R$/sc",
+  "Nominal × fator"
+ ],
+ "preco_maximo_real_sc": [
+  "Preço maximo corrigido",
+  "maximum price in constant BRL",
+  "R$/sc",
+  "Nominal × fator"
+ ],
+ "custo_total_real_ha": [
+  "Custo total corrigido",
+  "Total cost in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "receita_bruta_real_ha": [
+  "Receita bruta corrigido",
+  "Gross revenue in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "resultado_economico_real_ha": [
+  "Resultado econômico corrigido",
+  "Economic balance in constant BRL",
+  "R$/ha",
+  "Nominal × fator"
+ ],
+ "id_carga": [
+  "Identificador de carga",
+  "Identifier · carga",
+  "",
+  ""
+ ],
+ "dt_ingestao": [
+  "Data de ingestao",
+  "Timestamp · ingestao",
+  "",
+  ""
+ ],
+ "dt_processamento": [
+  "Data de processamento",
+  "Timestamp · processamento",
+  "",
+  ""
+ ],
+ "qtd_operacoes": [
+  "Número de operacoes",
+  "Count · operacoes",
+  "",
+  ""
+ ],
+ "qtd_operacoes_zero": [
+  "Número de operacoes zero",
+  "Count · operacoes zero",
+  "",
+  ""
+ ],
+ "qtd_custos_nulos": [
+  "Número de custos nulos",
+  "Count · custos nulos",
+  "",
+  ""
+ ],
+ "qtd_grupos_custo": [
+  "Número de grupos custo",
+  "Count · grupos custo",
+  "",
+  ""
+ ],
+ "status_integridade": [
+  "Classificação de integridade",
+  "Status · integridade",
+  "",
+  ""
+ ],
+ "motivo_status": [
+  "Justificativa de status",
+  "Reason · status",
+  "",
+  ""
+ ],
+ "lote_silver": [
+  "Lote de origem de silver",
+  "Source batch · silver",
+  "",
+  ""
+ ],
+ "dt_carga_silver": [
+  "Data de carga silver",
+  "Timestamp · carga silver",
+  "",
+  ""
+ ],
+ "lote_ipca": [
+  "Lote de origem de ipca",
+  "Source batch · ipca",
+  "",
+  ""
+ ],
+ "lote_controle": [
+  "Lote de origem de controle",
+  "Source batch · controle",
+  "",
+  ""
+ ],
+ "id_execucao": [
+  "Identificador de execucao",
+  "Identifier · execucao",
+  "",
+  ""
+ ],
+ "status_preco": [
+  "Classificação de preco",
+  "Status · preco",
+  "",
+  ""
+ ],
+ "qtd_meses_observados": [
+  "Número de meses observados",
+  "Count · meses observados",
+  "",
+  ""
+ ],
+ "qtd_meses_estimados": [
+  "Número de meses estimados",
+  "Count · meses estimados",
+  "",
+  ""
+ ],
+ "qtd_meses_ausentes": [
+  "Número de meses ausentes",
+  "Count · meses ausentes",
+  "",
+  ""
+ ],
+ "motivo_incompletude": [
+  "Justificativa de incompletude",
+  "Reason · incompletude",
+  "",
+  ""
+ ],
+ "qtd_estimativas_substituidas": [
+  "Número de estimativas substituidas",
+  "Count · estimativas substituidas",
+  "",
+  ""
+ ],
+ "qtd_estimativas_rejeitadas": [
+  "Número de estimativas rejeitadas",
+  "Count · estimativas rejeitadas",
+  "",
+  ""
+ ],
+ "dt_carga_ipca": [
+  "Data de carga ipca",
+  "Timestamp · carga ipca",
+  "",
+  ""
+ ],
+ "qtd_anos_referencia": [
+  "Número de anos referencia",
+  "Count · anos referencia",
+  "",
+  ""
+ ],
+ "qtd_referencias_municipio_safra": [
+  "Número de referencias municipio safra",
+  "Count · referencias municipio safra",
+  "",
+  ""
+ ],
+ "qtd_tecnologias_municipio_safra": [
+  "Número de tecnologias municipio safra",
+  "Count · tecnologias municipio safra",
+  "",
+  ""
+ ],
+ "motivo_bloqueio": [
+  "Justificativa de bloqueio",
+  "Reason · bloqueio",
+  "",
+  ""
+ ],
+ "motivo_sem_valores_reais": [
+  "Justificativa de sem valores reais",
+  "Reason · sem valores reais",
+  "",
+  ""
+ ],
+ "status_integridade_custo": [
+  "Classificação de integridade custo",
+  "Status · integridade custo",
+  "",
+  ""
+ ],
+ "motivo_status_custo": [
+  "Justificativa de status custo",
+  "Reason · status custo",
+  "",
+  ""
+ ],
+ "status_integridade_preco": [
+  "Classificação de integridade preco",
+  "Status · integridade preco",
+  "",
+  ""
+ ],
+ "motivo_status_preco": [
+  "Justificativa de status preco",
+  "Reason · status preco",
+  "",
+  ""
+ ],
+ "status_integridade_producao": [
+  "Classificação de integridade producao",
+  "Status · integridade producao",
+  "",
+  ""
+ ],
+ "motivo_status_producao": [
+  "Justificativa de status producao",
+  "Reason · status producao",
+  "",
+  ""
+ ],
+ "lote_custos": [
+  "Lote de origem de custos",
+  "Source batch · custos",
+  "",
+  ""
+ ],
+ "lote_controle_custos": [
+  "Lote de origem de controle custos",
+  "Source batch · controle custos",
+  "",
+  ""
+ ],
+ "lote_ipca_custos": [
+  "Lote de origem de ipca custos",
+  "Source batch · ipca custos",
+  "",
+  ""
+ ],
+ "lote_precos": [
+  "Lote de origem de precos",
+  "Source batch · precos",
+  "",
+  ""
+ ],
+ "lote_ipca_precos": [
+  "Lote de origem de ipca precos",
+  "Source batch · ipca precos",
+  "",
+  ""
+ ],
+ "lote_producao": [
+  "Lote de origem de producao",
+  "Source batch · producao",
+  "",
+  ""
+ ],
+ "id_execucao_g01": [
+  "Identificador de execucao g01",
+  "Identifier · execucao g01",
+  "",
+  ""
+ ],
+ "id_execucao_g02": [
+  "Identificador de execucao g02",
+  "Identifier · execucao g02",
+  "",
+  ""
+ ],
+ "id_execucao_g03": [
+  "Identificador de execucao g03",
+  "Identifier · execucao g03",
+  "",
+  ""
+ ]
+}
